@@ -31,6 +31,33 @@ The application extracts text from the PDF, splits it into chunks, generates emb
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone git@github.com:fadikaba81/question-answering-Chatbot.git
+cd question-answering-Chatbot
 pip install -r requirements.txt
+pip install streamlit PyPDF2 langchain-openai langchain-text-splitters langchain-community faiss-cpu
+export OPENAI_TOKEN="your-api-key"
+```
+
+```mermaid
+flowchart TD
+
+A[User Uploads PDF] --> B[Extract Text with PyPDF2]
+B --> C[Recursive Text Splitter]
+C --> D[OpenAI Embeddings]
+D --> E[FAISS Vector Store]
+
+F[User Asks Question] --> G[Similarity Search in FAISS]
+G --> H[Relevant Chunks Returned]
+
+H --> I[ChatOpenAI GPT-4o-mini]
+I --> J[Final Answer Displayed in Streamlit]
+```
+
+```
+├── chatbot.py
+├── README.md
+├── requirements.txt  (optional)
+└── .env              (optional)
+```
+
+![alt text](image.png)
